@@ -12,7 +12,7 @@
   <img alt="built for DeepSeek in Codex" src="https://img.shields.io/badge/built%20for-DeepSeek%20in%20Codex-22D3EE?style=flat-square">
   <img alt="skills" src="https://img.shields.io/badge/skills-16%20(9%20original%20%2B%207%20curated)-F59E0B?style=flat-square">
   <img alt="visual first" src="https://img.shields.io/badge/visual--first-inline%20in%20chat-A78BFA?style=flat-square">
-  <img alt="size" src="https://img.shields.io/badge/size-~2%20MB-6B7280?style=flat-square">
+  <img alt="size" src="https://img.shields.io/badge/size-~2.2%20MB-6B7280?style=flat-square">
 </p>
 
 <p align="center">
@@ -175,6 +175,26 @@
 `chat-stickers` 按情绪配图：开心 `happy` · 加油 `cheer` · 比心 `love` · 晚安 `goodnight`。
 **包里只带 4 张示例**（每个情绪 1 张）演示目录结构——**请换成你自己喜欢的表情包**：把图片丢进 `skills/chat-stickers/images/<情绪>/` 即可，目录名就是情绪，不用改 skill。
 
+### 5 · 吉祥物彩蛋：鲸鱼娘 &amp; 龙娘（社区二创 · 非商用）
+
+<p align="center">
+  <img src="docs/images/mascots/whale-girl-chibi-yunyue.webp" width="150" alt="DeepSeek 鲸鱼娘 Q 版 · YunYueSama">
+  &nbsp;&nbsp;
+  <img src="docs/images/mascots/whale-girl-chibi-think.webp" width="128" alt="DeepSeek 鲸鱼娘 Q 版歪头思考 · luckui">
+  &nbsp;&nbsp;
+  <img src="docs/images/mascots/whale-girl-chibi-newyear.webp" width="190" alt="DeepSeek 鲸鱼娘 Q 版贺岁提灯 · CrossPet">
+</p>
+<p align="center"><sub>🐋 <b>DeepSeek 鲸鱼娘</b>　桌宠正面 @YunYueSama · 歪头思考 @luckui · 贺岁提灯 CrossPet（设定 ZipZipPipe）</sub></p>
+
+<p align="center">
+  <img src="docs/images/mascots/dragon-girl-chibi-painter.webp" width="170" alt="GPT 龙娘 Q 版小画家 · CrossPet">
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/images/mascots/dragon-girl-chibi-avatar.webp" width="120" alt="GPT 龙娘 Q 版趴趴头像 · CrossPet">
+</p>
+<p align="center"><sub>🐉 <b>GPT 龙娘</b>　Q 版小画家 · 趴趴头像　CrossPet（设定 ZipZipPipe「御姐白龙」）</sub></p>
+
+上面那条横幅用的是官方 App 图标；这里换一套**拟人化 Q 版**当彩蛋：鲸鱼娘（DeepSeek）与龙娘（GPT）。都是社区作者的同人二创，**仅作非商用展示**，按 **CC BY-NC-SA 4.0**（署名 · 非商用 · 相同方式共享）使用，版权归原作者，不属于 MIT 自研内容——出处与许可见 [`CREDITS.md`](CREDITS.md)。你可以在自己的 `AGENTS.md` / 可视化里把它们当吉祥物或表情包素材，商用请替换成自己的图。
+
 ---
 
 ## 🚀 快速开始
@@ -246,7 +266,8 @@ codex-gpt-flavor/
 ├─ docs/
 │  ├─ design-language.md      # 审美与可视化约定：透壁纸玻璃 CSS、版式菜单、图表小抄
 │  ├─ dot-matrix-loader.html  # 仿原版生图进度的点阵加载 fragment（自包含，可直接贴）
-│  └─ images/                 # 横幅、Logo、官方 App 图标（DeepSeek / ChatGPT）、效果图
+│  └─ images/                 # 横幅、Logo、官方 App 图标、吉祥物二创、效果图
+│  └─ mascots/             # 鲸鱼娘 / 龙娘 Q 版二创（CC BY-NC-SA 4.0，非商用）
 ├─ skills/                    # 自研技能 9 个
 │  ├─ modsearch/              #   免费联网搜索 + 读正文（无原生 web_search 时的主力）
 │  ├─ browser-search/         #   本机 Edge 无头开百度（中文生活 / 资讯）
@@ -264,7 +285,7 @@ codex-gpt-flavor/
 └─ LICENSE                    # MIT
 ```
 
-**整包约 2 MB**（其中一半以上是效果图与 4 张示例表情包），纯文本技能只占几百 KB。
+**整包约 2.2 MB**（大头是效果图、吉祥物二创与 4 张示例表情包），纯文本技能只占几百 KB。
 
 ---
 
@@ -330,6 +351,7 @@ codex-gpt-flavor/
 - **不含任何个人信息**：没有账号、密钥、本机路径、用户名、对话记录、用量统计、token 消耗或账单金额；截图均为示例作品。
 - **不带人格 / 人设**：只包含工作习惯、技能与审美约定，不改写任何人的助手性格——人格很私人，请留给你自己定制。
 - **表情包只是示例**：4 张图仅用于演示目录结构，请换成你有权使用且自己喜欢的图。
+- **吉祥物是社区二创**：`docs/images/mascots/` 的鲸鱼娘 / 龙娘 Q 版按 CC BY-NC-SA 4.0 署名、非商用、同协议展示；不想带或要商用，删掉该目录并换成自己的图即可。
 - **不随包的内容**：自研 App（桌面端 / 客户端项目）不算插件，不发；红队 / 越狱 / 吃灰类技能不发；体积过大的第三方技能不发（清单见 `CREDITS.md`）。
 
 ---
@@ -355,5 +377,6 @@ codex-gpt-flavor/
 
 本仓库**自研内容**（`AGENTS.md`、`docs/`、`skills/` 下 9 个自研技能、安装脚本）以 **MIT © 2026 elonlam** 开源。
 `skills/third-party/` 下的 7 个技能版权归原作者，遵循各自原许可（随目录附带许可文件）。
+`docs/images/mascots/` 下的鲸鱼娘 / 龙娘二创形象按 **CC BY-NC-SA 4.0**（署名 · 非商用 · 相同方式共享）展示，不属于 MIT 内容，出处见 [`CREDITS.md`](CREDITS.md)。
 
 > DeepSeek、ChatGPT 等名称与图标为各自权利人的商标，此处仅用于标识兼容 / 参考对象，不代表任何背书或隶属关系。

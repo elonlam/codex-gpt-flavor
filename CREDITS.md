@@ -1,6 +1,6 @@
 # Credits & Licenses
 
-本仓库分两部分：**自研内容**（MIT，© 2026 elonlam）与 **第三方技能**（各自原许可）。
+本仓库分三部分：**自研内容**（MIT，© 2026 elonlam）、**第三方技能**（各自原许可），以及文末的 **吉祥物二创图**（CC BY-NC-SA 4.0，非商用）。
 第三方技能按原样随包分发（仅做少量路径通用化），版权归原作者；下方注明出处与许可。
 
 ## 一、自研（MIT）
@@ -43,3 +43,17 @@
 
 - 海报、生图、表情包截图均为本包作者用上述技能产出的示例作品，仅作效果展示；如涉版权问题请联系删除。
 - 表情包示例图来自本包作者自用图库，仅作「可替换」的示例。
+
+## 四、吉祥物二创图（非 MIT · CC BY-NC-SA 4.0 · 仅非商用）
+
+`docs/images/mascots/` 下的角色图是社区作者基于 DeepSeek 鲸鱼娘 / ChatGPT 龙娘设定的同人二创，**不适用 MIT**。按原许可 **CC BY-NC-SA 4.0**（署名 · 非商用 · 相同方式共享）随仓库作非商用展示；版权归原作者，若原作者有异议会立即移除或替换。设定与素材整理参考：[CrossPet](https://github.com/lokicorvus/crosspet)（`characters/LICENSE.md`）、[DeepSeek 鲸鱼娘图集](https://iphsiibl.github.io/deepseek-whale-girl-gallery/)、[Gender Swap AI · GPT 娘](https://genderswapai.com/zh-CN/ai-gijinka/gpt)。
+
+| 文件 | 角色 / 说明 | 作者 / 出处 | 许可 |
+| --- | --- | --- | --- |
+| `whale-girl-chibi-yunyue.webp` | DeepSeek 鲸鱼娘 · Q 版桌宠正面 | YunYueSama（鲸鱼娘图集） | CC BY-NC-SA 4.0 |
+| `whale-girl-chibi-think.webp` | DeepSeek 鲸鱼娘 · Q 版歪头思考 | luckui（鲸鱼娘图集） | CC BY-NC-SA 4.0 |
+| `whale-girl-chibi-newyear.webp` | DeepSeek 鲸鱼娘 · Q 版贺岁提灯 | CrossPet `characters/deepseek-gift`（设定 ZipZipPipe） | CC BY-NC-SA 4.0 |
+| `dragon-girl-chibi-painter.webp` | GPT 龙娘 · Q 版小画家 | CrossPet `characters/gpt`（设定 ZipZipPipe「御姐白龙」） | CC BY-NC-SA 4.0 |
+| `dragon-girl-chibi-avatar.webp` | GPT 龙娘 · Q 版趴趴头像 | CrossPet `characters/gpt`（设定 ZipZipPipe） | CC BY-NC-SA 4.0 |
+
+> 仅随包作非商用展示与排版示例（已为仓库体积压缩到 WebP）；DeepSeek、ChatGPT 名称与官方图标为各自权利人商标，此处仅用于标识兼容对象。
