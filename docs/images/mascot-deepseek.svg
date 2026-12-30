@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+ <defs>
+  <clipPath id="wClip"><circle cx="80" cy="80" r="78"/></clipPath>
+  <radialGradient id="wBg" cx="28%" cy="20%" r="98%">
+    <stop offset="0" stop-color="#7DD3FC"/><stop offset=".46" stop-color="#2563EB"/><stop offset="1" stop-color="#0B1B4D"/>
+  </radialGradient>
+  <linearGradient id="wHair" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#BAE6FD"/><stop offset="1" stop-color="#60A5FA"/>
+  </linearGradient>
+  <radialGradient id="wEye" cx="50%" cy="74%" r="72%">
+    <stop offset="0" stop-color="#7DD3FC"/><stop offset=".55" stop-color="#2563EB"/><stop offset="1" stop-color="#172554"/>
+  </radialGradient>
+  <linearGradient id="wDress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E40AF"/><stop offset="1" stop-color="#172554"/></linearGradient>
+ </defs>
+ <g clip-path="url(#wClip)">
+  <rect width="160" height="160" fill="url(#wBg)"/>
+  <circle cx="31" cy="36" r="5" fill="#fff" opacity=".16"/><circle cx="44" cy="20" r="2.4" fill="#fff" opacity=".3"/><circle cx="130" cy="46" r="3.6" fill="#fff" opacity=".18"/><circle cx="138" cy="72" r="2" fill="#fff" opacity=".25"/><circle cx="24" cy="70" r="2" fill="#fff" opacity=".22"/>
+  <circle cx="80" cy="86" r="58" fill="#fff" opacity=".07"/>
+  <!-- back hair -->
+  <path d="M22 86 C22 44 48 24 80 24 C112 24 138 44 138 86 C138 110 128 124 116 130 L44 130 C32 124 22 110 22 86 Z" fill="#3B82F6"/>
+  <!-- whale fluke ahoge -->
+  <g>
+    <path d="M82 30 C82 20 80 10 70 2 C71 11 66 15 56 12 C63 20 70 26 76 34 Z" fill="#7DD3FC"/>
+    <path d="M82 30 C82 20 84 10 94 2 C93 11 98 15 108 12 C101 20 94 26 88 34 Z" fill="#BAE6FD"/>
+    <path d="M82 29 C82 22 82 16 82 10" stroke="#E0F2FE" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".85"/>
+  </g>
+  <!-- flipper locks -->
+  <path d="M32 74 C16 84 10 102 16 124 C22 112 30 106 40 102 Z" fill="#38BDF8"/>
+  <path d="M128 74 C144 84 150 102 144 124 C138 112 130 106 120 102 Z" fill="#38BDF8"/>
+  <!-- body -->
+  <path d="M26 160 C29 134 50 124 80 124 C110 124 131 134 134 160 Z" fill="url(#wDress)"/>
+  <path d="M56 127 L80 148 L104 127 L98 122 L80 136 L62 122 Z" fill="#F8FAFC"/>
+  <path d="M80 146 L74 152 L80 157 L86 152 Z" fill="#38BDF8"/>
+  <rect x="71" y="108" width="18" height="18" rx="7" fill="#FFE7D6"/>
+  <!-- face -->
+  <ellipse cx="80" cy="87" rx="37" ry="34" fill="#FFE7D6"/>
+  <ellipse cx="52" cy="101" rx="6.5" ry="3.6" fill="#FB7185" opacity=".5"/><ellipse cx="108" cy="101" rx="6.5" ry="3.6" fill="#FB7185" opacity=".5"/>
+  <!-- eyes -->
+  <ellipse cx="64" cy="90" rx="8" ry="10.5" fill="url(#wEye)"/>
+  <ellipse cx="96" cy="90" rx="8" ry="10.5" fill="url(#wEye)"/>
+  <circle cx="61.2" cy="85.6" r="3.1" fill="#fff"/><circle cx="67.2" cy="93.6" r="1.5" fill="#fff" opacity=".92"/>
+  <circle cx="93.2" cy="85.6" r="3.1" fill="#fff"/><circle cx="99.2" cy="93.6" r="1.5" fill="#fff" opacity=".92"/>
+  <path d="M55 84 Q64 77.5 73 84" stroke="#1E3A8A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M87 84 Q96 77.5 105 84" stroke="#1E3A8A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <!-- mouth -->
+  <path d="M73.5 100 Q80 108 86.5 100 Q80 102.5 73.5 100 Z" fill="#9F1239"/>
+  <!-- bangs -->
+  <path d="M42 84 C40 52 57 32 80 32 C103 32 120 52 118 84 C114 74 110 66 105 60 C103 71 97 79 88 84 C89 73 86 62 82 55 C78 69 69 79 58 84 C61 73 64 64 62 58 C53 65 46 74 42 84 Z" fill="url(#wHair)"/>
+  <path d="M54 52 C60 42 70 38 80 38" stroke="#E0F2FE" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/>
+ </g>
+ <circle cx="80" cy="80" r="77.5" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.5"/>
+</svg>
