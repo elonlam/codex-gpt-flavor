@@ -33,7 +33,7 @@
 | 层 | 内容 | 解决什么 |
 | --- | --- | --- |
 | 🧭 **准则** | 一份 7 KB 的通用 `AGENTS.md` | 把「先结论、省 token、搜索分流、能画图就画图」写成默认行为，不用每轮重新交代 |
-| 🧩 **技能** | 16 个技能：**9 个自研 + 7 个从社区精选**（均注明出处） | 搜索、文献、可视化、海报、生图、表情包、UI 审美……开箱即用 |
+| 🧩 **技能** | 16 个技能：**9 个自研 + 7 个从社区精选**（均注明出处） | 搜索、文献、可视化、海报、表情包、UI 审美……开箱即用 |
 | 🎨 **表达** | 对话内可视化 + 审美约定（`docs/design-language.md`） | 回复不再只有「文档体」：该画图时直接在对话里出图 |
 
 原生状态 —— 尤其是把 **DeepSeek 通过兼容接口接进 Codex** —— 通常是这样：没有原生 `web_search`，查资料只能靠记忆或手贴链接；回复偏「文档体」，能给表格绝不画图；海报、生图、表情包各玩各的；每次新会话都要重新交代一遍规矩。
@@ -78,7 +78,7 @@
 右：**《三大 AI 协同工作流指南》** · 信息图 —— 三列并排 + 判断流程图，把「什么时候用谁」讲清楚。
 两张都由 `poster-design` 流水线产出：**字永远交给 HTML/CSS 排版，图交给本地生图 / 素材库，无头浏览器截图出终稿**，没有调用任何绘图 API。
 
-### 3 · 生图（2 张）
+### 3 · 生图（2 张）＋ 仿原版进度的点阵加载
 
 <p align="center">
   <img src="docs/images/gen-night-city.jpg" width="420" alt="生图示例：夜色城市与回望的少女">
@@ -87,6 +87,69 @@
 </p>
 
 本地生图模型的出图效果：同一世界观的**角色 / 场景一致性**（同一色板、同一建筑语言、同一光的质感）。生图在 `poster-design` 里只负责「图」，标题文案一律用 HTML 叠字——中文小字交给模型几乎必错。
+
+#### ⏳ 等图的 80–90 秒：一个仿原版进度的点阵 loading
+
+本地生一张要 80–90 秒，干等太亏——所以生图那会儿，对话里内嵌的是我们自己做的**透明点阵加载动画**（[`docs/dot-matrix-loader.html`](docs/dot-matrix-loader.html)，Canvas 2D，仿原版 GPT 生图进度那种「点阵呼吸」）：
+
+- **0 → 100% 进度波前 + 阶段文案**，按实测耗时匀速同步：`载入模型 → 编码提示词 → 采样去噪 → 解码大图`。90.5 s 那张的实测节奏是 **8.5% / 13% / 96% / 100%**（载入约 7.7 s → 编码约 4.1 s → 采样约 75 s → 解码约 3.6 s）
+- 出图那一刻点阵收束淡出，直接切到成品图
+- 很轻：约 400 个点（≤56 列 × 11 行）、30 fps 上限、每帧 12 次批量 fill、无阴影 / 滤镜；页面隐藏或滚出视口自动暂停；`prefers-reduced-motion` 直接给 100% 静态帧；颜色跟随 `var(--foreground)`，明暗主题自动适配
+- 用法：把 `docs/dot-matrix-loader.html` 整段贴到可视化 fragment 最前面；`data-duration="90500"` + `data-ease="linear"` 按真实耗时同步，`data-settle` / `data-fade` 控制停留与淡出；也可以 `window.DmLoader.setProgress(0~1)` / `finish()` / `replay()` 手动控制。用云端 API 几秒出图的话，把 `data-duration` 调短或直接不用它
+
+#### 🧪 我们的参考路线（实测环境：RTX 3080 10 GB）
+
+不接云端绘图 API，全部本地跑；**一张图一个进程，跑完即退，显存立刻释放**。
+
+- 通用 / 中文大字 / 海报 → **Qwen-Image 2.1**：Q4_K_M GGUF（`qwen-image-2.1-UC-Q4_K_M.gguf`）+ Qwen3-VL-8B int8 文本编码器 + bf16 VAE，用 `sd-cli`（stable-diffusion.cpp）单进程推理，不启动 ComfyUI
+- 二次元 / 指定角色 → **Illustrious SDXL · WAI Illustrious v170** 检查点 + 角色 LoRA 池（ComfyUI `models/loras`），同样是 `sd-cli` 单进程；中文角色名通过一张 `anime-loras.json` 映射到 LoRA 文件 / 权重 / 触发词
+- 改图 / 图生图 → Qwen-Image 2.1 走 **ComfyUI**（`127.0.0.1:8192`，脚本按需拉起、出图后在 `finally` 里自动停，失败也不留进程）；也支持 SDXL img2img（`--strength`）
+- 离线备用 → MOSS-Image SFT 4-bit 蒸馏版（效果一般，只在其它后端不可用时兜底）
+
+| 路线 | 模型 / 引擎 | 默认参数 | 实测耗时（RTX 3080 10 GB） |
+| --- | --- | --- | --- |
+| 通用文生图（默认） | Qwen-Image 2.1 Q4_K_M GGUF · sd-cli | 1024×1024 · 25 步 · CFG 1.0 | **86–88 s**（含加载）；512×512 · 20 步 ≈ **48 s** |
+| 二次元 / 指定角色 | WAI Illustrious v170（SDXL）+ 角色 LoRA · sd-cli | 832×1216 · 28 步 · CFG 5 · euler_a | **82 s**（25 步，流萤 LoRA 0.8）；**90.5 s**（28 步，纳西妲 LoRA 0.8） |
+| 改图 | Qwen-Image 2.1 · ComfyUI | 1024 级 | **92 s** / 张 |
+| 文生图（ComfyUI 引擎） | Qwen-Image 2.1 · ComfyUI | 1024（冷启动） | **78 s**；512 ≈ **41 s** |
+| 离线备用 | MOSS-Image SFT 4-bit | 512×512 · 8 步 | **26 s** |
+
+**显存与资源占用（RTX 3080 10 GB 实测）**
+
+| 引擎 | 显存策略 | 占用 / 回落 |
+| --- | --- | --- |
+| `sd-cli` 单进程（Qwen / Illustrious） | `--offload-to-cpu --mmap --max-vram 4.0 -t 4`（anime 用 `--max-vram 3`）；Qwen 的文本编码器放 CPU、扩散模型与 VAE 放显卡 | 进程结束即释放，回落到空闲水位（约 **1.5 GB**） |
+| ComfyUI（改图 / 备用引擎） | 按需拉起，出图后自动停；批量连出时加 `--keep-server` 保热，最后一张停 | 加载峰值 **8.7 GB** → 停后回落 **~1.5 GB** |
+
+> 一句话：10 GB 的老卡靠 **CPU offload + mmap + 4-bit 量化**，用时间换显存——80–90 秒一张，完全够「想到就画一张」。
+>
+> 另外两个我们踩过的坑：**① LoRA 先验兼容性**——只有 Illustrious / SDXL 的 LoRA 能喂给 SDXL 底模（上下文维度 2048），SD1.5 / Flux 的 LoRA 直接拒绝，省得白等 90 秒出一张废图；**② 中文小字别交给模型画**——Qwen-Image 的中文大字已经不错，但正文级小字仍交给 HTML 叠字最稳。
+
+> 📎 这套 `local-imagegen` 技能（约 30 KB Python + 两个 JSON）是**本机自用件，不在本包内**：它强绑定本机的 `sd-cli.exe`、ComfyUI 与几十 GB 权重。下面把选型和显存建议写出来，你可以照这条路线搭，也可以直接接自己的 API。
+
+#### 🔌 想换成你自己的？两条路
+
+**A. 云端 API —— 不用显卡，通常几秒到十几秒一张**
+
+- 在提示词或 `AGENTS.md` 里写清生图 / 改图走哪家（如 OpenAI `gpt-image`、Google Gemini / Imagen、通义千问-Image、豆包 Seedream、腾讯混元……），把 key 放进环境变量（如 `OPENAI_API_KEY`、`DASHSCOPE_API_KEY`），让 Codex 直接发 HTTP 请求即可；用 Codex 内置 `imagegen` 的也可以直接出图
+- 仍然守「字用 HTML、图给模型」：API 出底图 → `poster-design` 叠字排版 → 点阵 loading 按实际耗时同步或调短
+- 适合：无独显 / 轻薄本 / 要反复改稿 / 要 2K 或用模型写英文小字
+
+**B. 本地模型 —— 免费、离线、无 key，按显存对号入座**
+（经验值，具体以模型官方说明与实测为准）
+
+| 显存 | 能跑什么 | 建议 / 体感 |
+| --- | --- | --- |
+| 无独显 / 核显 | 不建议本地 | 走云端 API 或 Codex 内置生图 |
+| 6–8 GB | SD 1.5（512×768）最稳；SDXL / Illustrious 需 offload + 降分辨率 | 二次元 832×1216 一张数分钟级；优先选 GGUF / 量化版并调小 `--max-vram` |
+| **10 GB（RTX 3080 · 我们的配置）** | Illustrious SDXL 全流程 + LoRA；Qwen-Image 2.1 Q4 GGUF（offload + mmap） | 实测二次元 82–90 s、Qwen 1024 约 86–88 s；能画、够用 |
+| 12–16 GB | Qwen-Image 2.1 Q4/Q5、Flux.1 系 GGUF、SDXL 高步数 / 高分辨率 | 可少开 offload，同尺寸更快更稳；1280 级更从容 |
+| 20–24 GB 及以上 | Qwen-Image 2.1、Flux.1 系可开更高精度 / 更少 offload | 体验最舒服，可上 2K、批量出图 |
+
+- **模型怎么选**：通用 / 中文海报 → Qwen-Image 2.1；二次元 / 指定角色 → Illustrious SDXL + 角色 LoRA（SDXL 的 LoRA 生态最全）；轻量尝鲜 → SD 1.5；离线兜底 → MOSS-Image 4-bit
+- **显存先紧着文本编码器**：Qwen-Image 2.1 的文字编码器是 Qwen3-VL-8B，和主模型一样吃显存——不够就把它放 CPU（`--backend diffusion=cuda0,te=cpu,vae=cuda0`）、`--offload-to-cpu --mmap`，再不够换更小的 GGUF 量化（Q4 → Q3）
+- **两个最直接的提速旋钮**：步数（25 → 20）与长边分辨率（1024 → 832）——先低步数 / 小图试构图，满意了再出终稿
+- **LoRA 兼容性**：喂给 SDXL 底模的 LoRA 必须是 SDXL / Illustrious 训练的（上下文维度 2048）；SD1.5 / Flux 的 LoRA 会被拒绝，别硬混
 
 ### 4 · 聊天表情包（4 张示例，可替换）
 
@@ -164,7 +227,7 @@ cp AGENTS.md ~/.codex/AGENTS.md   # 已有就手动合并
 | **Node.js ≥ 22.13**（或 Bun） | `modsearch`、`browser-search`、`playwright-cli`、`agent-reach` | `modsearch` 用 `npx` 拉取 CLI；`browser-search` 还需 `npm i -g playwright-core` 并调用**本机 Edge（目前仅 Windows）** |
 | **Python ≥ 3.10** | `lit-search`、`tavily-search` | 只用标准库，**免安装依赖、免 key** |
 | 无头浏览器（Edge / Chrome）或 Playwright | `poster-design` | `--headless=new --screenshot` 即可出图 |
-| 本地生图（可选） | `poster-design` 的配图环节 | 本地 sd-cli / ComfyUI 等；没有也能出纯排版海报 |
+| 本地生图（可选） | `poster-design` 的配图环节 | 本地 sd-cli / ComfyUI，或自配云端 API（选型与显存建议见「生图」一节）；没有也能出纯排版海报 |
 
 ---
 
@@ -176,6 +239,7 @@ codex-gpt-flavor/
 ├─ install.ps1 / install.sh   # 一键安装（Windows / macOS·Linux）
 ├─ docs/
 │  ├─ design-language.md      # 审美与可视化约定：透壁纸玻璃 CSS、版式菜单、图表小抄
+│  ├─ dot-matrix-loader.html  # 仿原版生图进度的点阵加载 fragment（自包含，可直接贴）
 │  └─ images/                 # 横幅、Logo、效果图
 ├─ skills/                    # 自研技能 9 个
 │  ├─ modsearch/              #   免费联网搜索 + 读正文（无原生 web_search 时的主力）

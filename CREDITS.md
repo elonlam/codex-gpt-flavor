@@ -16,6 +16,7 @@
 | `paper-writing` | 论文 / 报告端到端写作与排版 |
 | `poster-design` | 本地零 API 图文海报流水线 |
 | `chat-stickers` | 聊天表情包（示例图 4 张） |
+| `docs/dot-matrix-loader.html` | 仿原版生图进度的透明点阵加载 fragment（VizDotMatrix，自包含，可直接贴进可视化） |
 
 ## 二、第三方（随包分发）
 

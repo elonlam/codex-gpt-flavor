@@ -1,0 +1,355 @@
+<!-- VizDotMatrix · 入场点阵加载（自包含 fragment · 透明背景 · 可直接贴进任意可视化）
+     用法：整段贴到可视化 fragment 最前面。2.6s 播完自动淡出并隐藏，<html> 会加 dm-done 类；
+     需要衔接内容时设 window.DmLoader.onDone = fn（或轮询 html.dm-done）。
+     手动：window.DmLoader.setProgress(0~1) / finish() / replay()。
+     参数：根部 data-duration / data-settle / data-fade / data-loop / data-ease；文案改脚本里的 PHASES。 -->
+<div id="dm-loader" class="dm-root" data-loop="0" data-duration="2600" data-settle="560" data-fade="480">
+  <style>
+    #dm-loader {
+      --dm-fg: var(--foreground, #eef1f6);
+      --dm-soft: color-mix(in srgb, var(--dm-fg) 62%, transparent);
+      --dm-faint: color-mix(in srgb, var(--dm-fg) 13%, transparent);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      width: 100%;
+      max-width: 380px;
+      margin-inline: auto;
+      gap: 12px;
+      padding: 6px 2px 2px;
+      color: var(--dm-fg);
+      background: transparent;
+      font: 500 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      opacity: 1;
+      transition: opacity .5s ease;
+    }
+    #dm-loader.is-done { opacity: 0; }
+    #dm-loader.is-gone { display: none; }
+    #dm-loader .dm-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    #dm-loader .dm-title { font-size: 11px; font-weight: 650; letter-spacing: .2em; color: var(--dm-soft); }
+    #dm-loader .dm-pct { font-size: clamp(22px, 3.4vw, 30px); font-weight: 650; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+    #dm-loader .dm-canvas { display: block; width: 100%; height: clamp(132px, 24vw, 176px); }
+    #dm-loader .dm-bar { height: 2px; border-radius: 999px; background: var(--dm-faint); overflow: hidden; }
+    #dm-loader .dm-bar-fill { display: block; width: 100%; height: 100%; border-radius: inherit; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, color-mix(in srgb, var(--dm-fg) 30%, transparent), var(--dm-fg)); }
+    #dm-loader.is-indet .dm-bar-fill { opacity: .35; }
+    #dm-loader .dm-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; }
+    #dm-loader .dm-status { font-size: 12px; color: var(--dm-soft); letter-spacing: .04em; }
+    #dm-loader .dm-ctl { display: inline-flex; gap: 8px; }
+    #dm-loader .dm-btn { appearance: none; -webkit-appearance: none; border: 1px solid color-mix(in srgb, var(--dm-fg) 16%, transparent); background: color-mix(in srgb, var(--dm-fg) 6%, transparent); color: color-mix(in srgb, var(--dm-fg) 82%, transparent); font: inherit; font-size: 12px; font-weight: 550; line-height: 1; padding: 8px 13px; border-radius: 999px; cursor: pointer; transition: background .18s ease, border-color .18s ease; }
+    #dm-loader .dm-btn:hover { background: color-mix(in srgb, var(--dm-fg) 12%, transparent); }
+    #dm-loader .dm-btn:focus-visible { outline: 2px solid color-mix(in srgb, var(--dm-fg) 50%, transparent); outline-offset: 2px; }
+    #dm-loader .dm-btn-primary { border-color: transparent; background: color-mix(in srgb, var(--dm-fg) 86%, transparent); color: var(--background, #0c0d10); }
+    #dm-loader .dm-btn-primary:hover { background: var(--dm-fg); }
+  </style>
+
+  <script>
+    (() => {
+      const styleId = "codex-viz-transparent-surface";
+      const css = "html:root, html:root body { background: transparent !important; background-color: transparent !important; }";
+      let current = window;
+      for (let depth = 0; depth < 3; depth += 1) {
+        try {
+          const doc = current.document;
+          if (!doc || !doc.documentElement) break;
+          if (!doc.getElementById(styleId)) {
+            const style = doc.createElement("style");
+            style.id = styleId;
+            style.textContent = css;
+            (doc.head || doc.documentElement).appendChild(style);
+          }
+          if (!current.parent || current.parent === current) break;
+          current = current.parent;
+        } catch (e) { break; }
+      }
+    })();
+  </script>
+
+  <div class="dm-head">
+    <span class="dm-title">进入可视化</span>
+    <span class="dm-pct" id="dm-pct">0%</span>
+  </div>
+  <canvas class="dm-canvas" id="dm-canvas" aria-hidden="true"></canvas>
+  <div class="dm-bar" aria-hidden="true"><i class="dm-bar-fill" id="dm-bar-fill"></i></div>
+  <div class="dm-foot">
+    <span class="dm-status" id="dm-status" role="status" aria-live="polite">载入数据</span>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.getElementById("dm-loader");
+      if (!root) return;
+      const cv = root.querySelector("#dm-canvas");
+      const ctx = cv.getContext("2d");
+      const pctEl = root.querySelector("#dm-pct");
+      const statusEl = root.querySelector("#dm-status");
+      const barEl = root.querySelector("#dm-bar-fill");
+      const btnReplay = root.querySelector("#dm-replay");
+      const btnMode = root.querySelector("#dm-mode");
+
+      const LEVELS = 12;
+      const TAU = Math.PI * 2;
+      const DURATION = +(root.getAttribute("data-duration") || 5200);
+      const SETTLE = +(root.getAttribute("data-settle") || 700);
+      const FADE = +(root.getAttribute("data-fade") || 520);
+      const LOOP = root.getAttribute("data-loop") === "1";
+      const EASE = root.getAttribute("data-ease") || "out";
+      const PHASES = [[0.30, "载入数据"], [0.60, "计算布局"], [0.86, "绘制图表"], [1.0001, "收尾渲染"]];
+      const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+      let W = 0, H = 0, dpr = 1, COLS = 0, ROWS = 0, rmax = 3;
+      let seeds = new Float32Array(0);
+      const RAD = new Float32Array(LEVELS);
+      const FILL = new Array(LEVELS).fill("#ffffff");
+      const bx = [], by = [];
+      for (let i = 0; i < LEVELS; i += 1) { bx.push([]); by.push([]); }
+
+      let mode = "det";
+      let running = false, raf = 0, lastDraw = 0, startAt = 0, pausedAt = 0;
+      let cur = 0, tNow = 0, phaseText = PHASES[0][1], lastPct = -1;
+      let state = "run", settleFrom = 0, onScreen = true, hidden = !!document.hidden;
+
+      function hash(n) { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+
+      function readColor() {
+        let c = "";
+        try { c = getComputedStyle(cv).color || ""; } catch (e) {}
+        const m = c.match(/-?\d+(?:\.\d+)?/g);
+        const r = m && m.length >= 3 ? Math.round(+m[0]) : 238;
+        const g = m && m.length >= 3 ? Math.round(+m[1]) : 241;
+        const b = m && m.length >= 3 ? Math.round(+m[2]) : 246;
+        for (let lv = 0; lv < LEVELS; lv += 1) {
+          const e = (lv + 0.5) / LEVELS;
+          const a = 0.05 + 0.95 * Math.pow(e, 1.1);
+          FILL[lv] = "rgba(" + r + "," + g + "," + b + "," + a.toFixed(3) + ")";
+          RAD[lv] = Math.max(0.6, rmax * (0.22 + 0.78 * Math.pow(e, 0.72)));
+        }
+      }
+
+      function draw(t, p, indet) {
+        if (!W || !H) return;
+        ctx.clearRect(0, 0, W, H);
+        for (let lv = 0; lv < LEVELS; lv += 1) { bx[lv].length = 0; by[lv].length = 0; }
+        const sx = W / COLS, sy = H / ROWS;
+        const invC = COLS > 1 ? 1 / (COLS - 1) : 0;
+        const invR = ROWS > 1 ? 1 / (ROWS - 1) : 0;
+        const sweep = ((t * 0.34) % 1.6) - 0.3;
+        let k = 0;
+        for (let j = 0; j < ROWS; j += 1) {
+          const v = j * invR;
+          const y = (j + 0.5) * sy;
+          for (let i = 0; i < COLS; i += 1, k += 1) {
+            const u = i * invC;
+            let w =
+              Math.sin((u * 4.7 + v * 1.9) * 2.05 - t * 1.55) * 0.58 +
+              Math.sin((u * 1.9 - v * 3.2) * 2.6 + t * 1.05) * 0.30 +
+              Math.sin((u * 3.1 + v * 2.2) * 3.3 - t * 2.25) * 0.20;
+            w *= 0.86 + 0.14 * Math.sin(t * 2.7 + seeds[k] * 6.2832);
+            if (w < 0) w = 0; else if (w > 1) w = 1;
+            const d = (u + v * 0.55) / 1.55;
+            let gate;
+            if (indet) {
+              const q = (d - sweep) / 0.2;
+              gate = 0.15 + 0.85 * Math.exp(-q * q);
+            } else {
+              const g = (d - p + 0.07) / 0.14;
+              if (g <= 0) gate = 1;
+              else if (g >= 1) gate = 0.06;
+              else gate = 1 - g * g * (3 - 2 * g);
+              gate = 0.06 + 0.94 * gate;
+            }
+            let e = w * gate * 1.18;
+            if (e > 1) e = 1;
+            let lv = (e * LEVELS) | 0;
+            if (lv >= LEVELS) lv = LEVELS - 1;
+            bx[lv].push((i + 0.5) * sx);
+            by[lv].push(y);
+          }
+        }
+        for (let lv = 0; lv < LEVELS; lv += 1) {
+          const xs = bx[lv];
+          if (!xs.length) continue;
+          const ys = by[lv];
+          const r = RAD[lv];
+          ctx.beginPath();
+          for (let q = 0; q < xs.length; q += 1) {
+            ctx.moveTo(xs[q] + r, ys[q]);
+            ctx.arc(xs[q], ys[q], r, 0, TAU);
+          }
+          ctx.fillStyle = FILL[lv];
+          ctx.fill();
+        }
+      }
+
+      function layout() {
+        const rect = cv.getBoundingClientRect();
+        if (rect.width < 8 || rect.height < 8) return;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = rect.width; H = rect.height;
+        cv.width = Math.max(1, Math.round(W * dpr));
+        cv.height = Math.max(1, Math.round(H * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        COLS = Math.max(12, Math.min(56, Math.round(W / 16)));
+        ROWS = Math.max(4, Math.min(11, Math.round(H / 16)));
+        rmax = Math.min(3.3, Math.min(W / COLS, H / ROWS) * 0.3);
+        seeds = new Float32Array(COLS * ROWS);
+        for (let q = 0; q < seeds.length; q += 1) seeds[q] = hash(q + 1);
+        readColor();
+        draw(tNow, cur, mode === "indet");
+      }
+
+      function phaseFor(p) {
+        for (let i = 0; i < PHASES.length; i += 1) { if (p < PHASES[i][0]) return PHASES[i][1]; }
+        return PHASES[PHASES.length - 1][1];
+      }
+
+      function applyHud() {
+        if (mode === "indet") {
+          if (pctEl.textContent !== "···") pctEl.textContent = "···";
+          barEl.style.transform = "scaleX(1)";
+        } else {
+          const pct = Math.round(cur * 100);
+          if (pct !== lastPct) { lastPct = pct; pctEl.textContent = pct + "%"; }
+          barEl.style.transform = "scaleX(" + cur.toFixed(3) + ")";
+        }
+        if (statusEl.textContent !== phaseText) statusEl.textContent = phaseText;
+      }
+
+      function tick(now) {
+        raf = 0;
+        if (!running) return;
+        raf = requestAnimationFrame(tick);
+        if (now - lastDraw < 32) return;
+        lastDraw = now;
+        tNow = (now - startAt) / 1000;
+
+        if (state === "run") {
+          if (mode === "indet") {
+            phaseText = "生成中";
+            draw(tNow, 0, true);
+            applyHud();
+            return;
+          }
+          const p = Math.min(1, (now - startAt) / DURATION);
+          cur = EASE === "linear" ? p : 1 - Math.pow(1 - p, 1.85);
+          phaseText = phaseFor(cur);
+          draw(tNow, cur, false);
+          applyHud();
+          if (p >= 1) { state = "settle"; settleFrom = now; cur = 1; phaseText = "已就绪 ✓"; applyHud(); }
+          return;
+        }
+        if (state === "manual") {
+          draw(tNow, cur, false);
+          applyHud();
+          return;
+        }
+        if (state === "settle") {
+          draw(tNow, 1, false);
+          if (now - settleFrom > SETTLE) { state = "fade"; settleFrom = now; root.classList.add("is-done"); }
+          return;
+        }
+        if (state === "fade") {
+          if (now - settleFrom > FADE + (LOOP ? 900 : 40)) {
+            if (LOOP) start();
+            else {
+              running = false;
+              root.classList.add("is-gone");
+              document.documentElement.classList.add("dm-done");
+              if (window.DmLoader && typeof window.DmLoader.onDone === "function") { try { window.DmLoader.onDone(); } catch (e) {} }
+            }
+          }
+        }
+      }
+
+      function pause() {
+        if (!running) return;
+        if (raf !== 0) { cancelAnimationFrame(raf); raf = 0; }
+        if (!pausedAt) pausedAt = performance.now();
+      }
+
+      function resume() {
+        if (!running || raf !== 0) return;
+        if (pausedAt) {
+          const d = performance.now() - pausedAt;
+          startAt += d;
+          if (settleFrom) settleFrom += d;
+          pausedAt = 0;
+        }
+        lastDraw = 0;
+        if (!hidden && onScreen) raf = requestAnimationFrame(tick);
+      }
+
+      function start() {
+        root.classList.remove("is-done");
+        root.classList.remove("is-gone");
+        document.documentElement.classList.remove("dm-done");
+        state = "run";
+        settleFrom = 0; lastDraw = 0; lastPct = -1;
+        startAt = performance.now();
+        cur = 0; tNow = 0;
+        phaseText = mode === "indet" ? "生成中" : PHASES[0][1];
+        applyHud();
+        draw(0, 0, mode === "indet");
+        if (reduce) {
+          state = "settle"; settleFrom = performance.now();
+          cur = 1; phaseText = "已就绪 ✓"; applyHud(); draw(0.6, 1, false);
+          return;
+        }
+        running = true;
+        if (raf === 0 && !hidden && onScreen) raf = requestAnimationFrame(tick);
+      }
+
+      if (btnReplay) btnReplay.addEventListener("click", start);
+      if (btnMode) btnMode.addEventListener("click", () => {
+        mode = mode === "det" ? "indet" : "det";
+        root.classList.toggle("is-indet", mode === "indet");
+        btnMode.textContent = mode === "det" ? "不确定进度" : "确定进度";
+        start();
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        hidden = !!document.hidden;
+        if (hidden) pause(); else resume();
+      });
+
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(() => { layout(); });
+        ro.observe(cv);
+      } else {
+        window.addEventListener("resize", layout);
+      }
+
+      if (window.IntersectionObserver) {
+        const io = new IntersectionObserver((es) => {
+          onScreen = es[0] ? es[0].isIntersecting : true;
+          if (onScreen) resume(); else pause();
+        }, { threshold: 0.05 });
+        io.observe(root);
+      }
+
+      if (window.matchMedia) {
+        try {
+          const mq = window.matchMedia("(prefers-color-scheme: dark)");
+          const onTheme = () => { readColor(); draw(tNow, cur, mode === "indet"); };
+          if (mq.addEventListener) mq.addEventListener("change", onTheme);
+          else if (mq.addListener) mq.addListener(onTheme);
+        } catch (e) {}
+      }
+
+      window.DmLoader = {
+        onDone: null,
+        replay: start,
+        setProgress: function (p) {
+          cur = Math.max(0, Math.min(1, +p || 0));
+          state = "manual";
+          phaseText = cur >= 1 ? "已就绪 ✓" : phaseFor(cur);
+          applyHud();
+          draw(tNow, cur, false);
+        },
+        finish: function () { state = "settle"; cur = 1; settleFrom = performance.now(); phaseText = "已就绪 ✓"; applyHud(); }
+      };
+
+      layout();
+      start();
+    })();
+  </script>
+</div>
