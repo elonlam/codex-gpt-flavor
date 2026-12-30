@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/images/banner.jpg" alt="DeepSeek × Codex · GPT-Flavor — 让 DeepSeek 接入的 Codex，也有一身 GPT 味" width="100%">
+  <img src="docs/images/banner-v2.jpg" alt="DeepSeek × Codex · GPT-Flavor — 让 DeepSeek 接入的 Codex，也有一身 GPT 味" width="100%">
 </div>
 
 <h1 align="center">DeepSeek × Codex · GPT-Flavor</h1>
