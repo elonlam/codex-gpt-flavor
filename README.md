@@ -246,7 +246,7 @@ codex-gpt-flavor/
 ├─ docs/
 │  ├─ design-language.md      # 审美与可视化约定：透壁纸玻璃 CSS、版式菜单、图表小抄
 │  ├─ dot-matrix-loader.html  # 仿原版生图进度的点阵加载 fragment（自包含，可直接贴）
-│  └─ images/                 # 横幅、Logo、Q 版形象（鲸鱼娘 / 龙娘）、效果图
+│  └─ images/                 # 横幅、Logo、官方 App 图标（DeepSeek / ChatGPT）、效果图
 ├─ skills/                    # 自研技能 9 个
 │  ├─ modsearch/              #   免费联网搜索 + 读正文（无原生 web_search 时的主力）
 │  ├─ browser-search/         #   本机 Edge 无头开百度（中文生活 / 资讯）
@@ -355,3 +355,5 @@ codex-gpt-flavor/
 
 本仓库**自研内容**（`AGENTS.md`、`docs/`、`skills/` 下 9 个自研技能、安装脚本）以 **MIT © 2026 elonlam** 开源。
 `skills/third-party/` 下的 7 个技能版权归原作者，遵循各自原许可（随目录附带许可文件）。
+
+> DeepSeek、ChatGPT 等名称与图标为各自权利人的商标，此处仅用于标识兼容 / 参考对象，不代表任何背书或隶属关系。
