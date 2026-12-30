@@ -1,0 +1,104 @@
+<div id="visual-explainer" class="ve-root">
+  <style>
+    #visual-explainer {
+      --card: color-mix(in srgb, var(--foreground) 4.5%, color-mix(in srgb, var(--background) 80%, transparent));
+      --muted-foreground: color-mix(in srgb, var(--foreground) 74%, transparent);
+      display: grid;
+      gap: 14px;
+      width: 100%;
+      padding: 20px 22px;
+      border-radius: 24px;
+      color: var(--foreground);
+      background: color-mix(in srgb, var(--background) 46%, transparent);
+      -webkit-backdrop-filter: blur(22px) saturate(1.1);
+      backdrop-filter: blur(22px) saturate(1.1);
+      box-shadow: 0 16px 44px rgb(0 0 0 / 16%);
+    }
+    #visual-explainer .ve-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 18px; }
+    #visual-explainer .ve-kicker { margin: 0 0 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--muted-foreground); }
+    #visual-explainer .ve-title { margin: 0; font-size: clamp(22px, 3.2vw, 30px); line-height: 1.1; font-weight: 750; letter-spacing: -.03em; }
+    #visual-explainer .ve-sub { margin: 0; color: var(--muted-foreground); font-size: 12px; line-height: 1.45; text-align: right; }
+    #visual-explainer .ve-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: 14px; align-items: stretch; }
+    #visual-explainer .ve-grid.single { grid-template-columns: 1fr; }
+    #visual-explainer .ve-pane { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 14px; border-radius: 18px; background: var(--card); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 9%, transparent); }
+    #visual-explainer .ve-pane-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    #visual-explainer .ve-pane-title { font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); }
+    #visual-explainer .ve-chip { padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--foreground) 7%, transparent); color: var(--muted-foreground); font-size: 11px; line-height: 1.25; white-space: nowrap; }
+    #visual-explainer .ve-art { flex: 1; display: grid; place-items: center; min-height: 0; padding: 2px 0; }
+    #visual-explainer .ve-art svg { display: block; width: min(100%, 250px); height: auto; }
+    #visual-explainer .ve-legend { display: grid; gap: 5px; padding-top: 2px; }
+    #visual-explainer .ve-leg-row { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; line-height: 1.45; color: var(--muted-foreground); }
+    #visual-explainer .ve-leg-row b { color: var(--foreground); font-weight: 650; }
+    #visual-explainer .ve-swatch { flex: none; width: 9px; height: 9px; margin-top: 5px; border-radius: 50%; }
+    #visual-explainer .ve-swatch-a { background: var(--viz-series-1); }
+    #visual-explainer .ve-swatch-b { background: var(--viz-series-2); }
+    #visual-explainer .ve-swatch-ring { background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--foreground) 55%, transparent); }
+    #visual-explainer .ve-figure { margin: auto 0; display: grid; gap: 10px; }
+    #visual-explainer .ve-photo { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 10%, transparent); }
+    #visual-explainer .ve-caption { margin: 0; color: var(--muted-foreground); font-size: 11.5px; line-height: 1.5; }
+    #visual-explainer .ve-caption a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--foreground) 35%, transparent); text-underline-offset: 2px; }
+    @media (max-width: 580px) {
+      #visual-explainer { padding: 16px 14px; border-radius: 20px; }
+      #visual-explainer .ve-grid { grid-template-columns: 1fr; }
+      #visual-explainer .ve-sub { text-align: left; }
+      #visual-explainer .ve-figure { margin: 0; }
+    }
+  </style>
+  <script>
+    (() => {
+      const styleId = "codex-viz-transparent-surface";
+      const css = "html:root, html:root body { background: transparent !important; background-color: transparent !important; }";
+      let current = window;
+      for (let depth = 0; depth < 3; depth += 1) {
+        try {
+          const doc = current.document;
+          if (!doc || !doc.documentElement) break;
+          if (!doc.getElementById(styleId)) {
+            const style = doc.createElement("style");
+            style.id = styleId;
+            style.textContent = css;
+            (doc.head || doc.documentElement).appendChild(style);
+          }
+          if (!current.parent || current.parent === current) break;
+          current = current.parent;
+        } catch {
+          break;
+        }
+      }
+    })();
+  </script>
+
+  <div class="ve-head">
+    <div>
+      <p class="ve-kicker">{{KICKER}}</p>
+      <h1 class="ve-title">{{TITLE}}</h1>
+    </div>
+    <p class="ve-sub">{{SUBTITLE}}</p>
+  </div>
+
+  <div class="ve-grid">
+    <section class="ve-pane" aria-label="{{LEFT_LABEL}}">
+      <div class="ve-pane-head">
+        <span class="ve-pane-title">{{LEFT_TITLE}}</span>
+        <span class="ve-chip">{{LEFT_CHIP}}</span>
+      </div>
+      <div class="ve-art">
+        {{DIAGRAM_SVG}}
+      </div>
+      <div class="ve-legend" aria-label="{{LEGEND_LABEL}}">
+        {{LEGEND_ROWS}}
+      </div>
+    </section>
+
+    <section class="ve-pane" aria-label="{{RIGHT_LABEL}}">
+      <div class="ve-pane-head">
+        <span class="ve-pane-title">{{RIGHT_TITLE}}</span>
+        <span class="ve-chip">{{RIGHT_CHIP}}</span>
+      </div>
+      <figure class="ve-figure">
+        <img class="ve-photo" src="__REFERENCE_IMAGE__" alt="{{PHOTO_ALT}}" />
+        <figcaption class="ve-caption">{{PHOTO_CAPTION}}</figcaption>
+      </figure>
+    </section>
+  </div>
+</div>

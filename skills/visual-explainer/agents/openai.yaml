@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Explainer"
+  short_description: "Low-token inline diagrams, mockups, and one real reference image"
+  default_prompt: "Use $visual-explainer to make a compact inline visual that makes this easier to understand."

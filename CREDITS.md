@@ -1,0 +1,44 @@
+# Credits & Licenses
+
+本仓库分两部分：**自研内容**（MIT，© 2026 elonlam）与 **第三方技能**（各自原许可）。
+第三方技能按原样随包分发（仅做少量路径通用化），版权归原作者；下方注明出处与许可。
+
+## 一、自研（MIT）
+
+| 技能 | 做什么 |
+| --- | --- |
+| `modsearch` | 免费联网搜索 / 读正文（无原生 web_search 的模型的搜索主力） |
+| `browser-search` | 本机 Edge 无头开百度搜索 / 读正文（0 额度） |
+| `lit-search` | 7 源并发学术文献检索 + DOI 核验 |
+| `tavily-search` | Tavily keyless 应急搜索 |
+| `visual-explainer` | 对话内联示意图（Quick Look） |
+| `prompt-optimizer` | 提示词 / 指令的自动优化与审计 |
+| `paper-writing` | 论文 / 报告端到端写作与排版 |
+| `poster-design` | 本地零 API 图文海报流水线 |
+| `chat-stickers` | 聊天表情包（示例图 4 张） |
+
+## 二、第三方（随包分发）
+
+| 技能 | 作者 / 出处 | 许可 | 附带的许可文件 |
+| --- | --- | --- | --- |
+| `ui-taste` | UIZZE — <https://uizze.com>（部分源自 Impeccable © Paul Bakaus，<https://github.com/pbakaus/impeccable>） | Apache-2.0 | `LICENSE`、`NOTICE`、`MODIFICATIONS.md` |
+| `apple-design` | Peilin Wu | MIT | `LICENSE` |
+| `frontend-design` | Anthropic（Claude skills 体系） | Apache-2.0 | `LICENSE.txt` |
+| `archify-pr` | tt-a1i — <https://archify.si>（archify 的 PR 讲解版） | Apache-2.0 | `LICENSE` |
+| `playwright-cli` | Microsoft Playwright — <https://playwright.dev> | Apache-2.0（随 Playwright 项目） | 详见官网 |
+| `agent-reach` | Panniantong — <https://github.com/Panniantong/Agent-Reach> | 见原仓库 | — |
+| `find-skills` | skills.sh（Vercel Labs）— <https://skills.sh> | 见原站 | — |
+
+> 上述技能若与原作者最新版有差异，以原仓库为准；如有署名 / 许可遗漏，欢迎提 Issue 更正。
+
+## 三、只在实测里用过、未随包分发（可按需自装）
+
+- `archify`（tt-a1i，Apache-2.0，24 MB 偏大）
+- `pptx-nova`（演示文稿，22 MB 偏大）
+- `hyperframes` / `hyperframes-cli` / `hyperframes-registry` / `media-use` / `style-sampling` / `reverse-any-video`（视频与动效，HeyGen HyperFrames 系列）
+- `khazix-writer`、`hv-analysis`、`leader`、`neat-freak`、`storage-analyzer` 等
+
+## 四、图片 / 字体
+
+- 海报、生图、表情包截图均为本包作者用上述技能产出的示例作品，仅作效果展示；如涉版权问题请联系删除。
+- 表情包示例图来自本包作者自用图库，仅作「可替换」的示例。
