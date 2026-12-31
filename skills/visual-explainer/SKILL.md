@@ -18,7 +18,7 @@ Make the idea obvious at a glance without turning the reply into a poster. Apply
 
 - Reuse `assets/glass-pane-template.html` instead of rewriting glass, header, pane, caption, and responsive CSS.
 - Use inline SVG basic shapes and theme variables; no chart library or large data payload for a simple diagram.
-- Keep the generated fragment compact (aim for about 1–3k tokens of markup; a few thousand is fine, avoid multi-panel bloat). Keep the prose outside the visual to 2–5 short points and do not narrate the drawing.
+- Keep the generated fragment compact (aim for about 1–3k tokens of markup; a few thousand is fine, avoid multi-panel bloat). Keep labels inside the visual short (a few words each, no paragraphs). **Never split the same content across a long prose block and a detailed diagram**: either the diagram carries the detail and the prose gives only the takeaway, or the prose explains and the diagram stays a minimal sketch. Do not narrate the drawing or repeat its labels / numbers in prose.
 - **Never print base64 in model output.** Leave `__REFERENCE_IMAGE__` in the HTML and let `scripts/embed_image.py` inject the local image bytes.
 
 ## Wallpaper-transparent style
@@ -42,5 +42,5 @@ Make the idea obvious at a glance without turning the reply into a poster. Apply
 ## Response contract
 
 - Save the final fragment in the thread's visualization directory (follow `visualize` rules) and put the standard `visualize{...}` reference on its own line.
-- Final prose: one short "what this shows" line and a few bullets at most. Add the source link when a real image is used.
+- Final prose: one short "what this shows" sentence (≤2 lines); add at most 2–3 bullets only for what the picture does NOT already say (risk, next step, caveat). Never write a long multi-paragraph explanation before the visual and then a detailed diagram repeating it. Add the source link when a real image is used.
 - In casual chat, at most one sticker at the end is fine; do not add stickers inside a technical body or when the reply is serious.
