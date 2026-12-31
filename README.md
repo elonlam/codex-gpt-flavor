@@ -10,9 +10,9 @@
   <img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-3B82F6?style=flat-square">
   <img alt="for Codex" src="https://img.shields.io/badge/for-Codex-111827?style=flat-square">
   <img alt="built for DeepSeek in Codex" src="https://img.shields.io/badge/built%20for-DeepSeek%20in%20Codex-22D3EE?style=flat-square">
-  <img alt="skills" src="https://img.shields.io/badge/skills-16%20(9%20original%20%2B%207%20curated)-F59E0B?style=flat-square">
+  <img alt="skills" src="https://img.shields.io/badge/skills-17%20(10%20original%20%2B%207%20curated)-F59E0B?style=flat-square">
   <img alt="visual first" src="https://img.shields.io/badge/visual--first-inline%20in%20chat-A78BFA?style=flat-square">
-  <img alt="size" src="https://img.shields.io/badge/size-~2.2%20MB-6B7280?style=flat-square">
+  <img alt="size" src="https://img.shields.io/badge/size-~2.5%20MB-6B7280?style=flat-square">
 </p>
 
 <p align="center">
@@ -21,6 +21,7 @@
   <a href="#-快速开始">快速开始</a> ·
   <a href="#-包里有什么">包里有什么</a> ·
   <a href="#-技能清单">技能清单</a> ·
+  <a href="#-创作扩展按需自装不随包">创作扩展</a> ·
   <a href="#-把可视化的倾向调高">调高可视化倾向</a> ·
   <a href="#-隐私与边界">隐私与边界</a> ·
   <a href="#-license">License</a>
@@ -30,12 +31,12 @@
 
 ## 💡 这是什么
 
-把「一个好用的 Codex」拆成三层，打成一个约 2 MB 的轻量包：
+把「一个好用的 Codex」拆成三层，打成一个约 2.5 MB 的轻量包：
 
 | 层 | 内容 | 默认给你什么 |
 | --- | --- | --- |
-| 🧭 **准&nbsp;则** | 7 KB 通用 `AGENTS.md` | 先结论、省 token、搜索分流、**能画图就画图**，不用每轮重新交代 |
-| 🧩 **技&nbsp;能** | 16 个：**9 个自研 + 7 个社区精选**（均注明出处与许可） | 搜索、文献、可视化、海报、生图、表情包、UI 审美……开箱即用 |
+| 🧭 **准&nbsp;则** | 约 9 KB 通用 `AGENTS.md` | 先结论、省 token、搜索分流、**能画图就画图**，不用每轮重新交代 |
+| 🧩 **技&nbsp;能** | 17 个：**10 个自研 + 7 个社区精选**（均注明出处与许可） | 搜索、文献、可视化、海报、生图、表情包、选项弹窗、UI 审美……开箱即用 |
 | 🎨 **表&nbsp;达** | 对话内可视化约定 + `docs/design-language.md` | 回复不再只有「文档体」：该画图时，**直接在对话里出图** |
 
 尤其是把 **DeepSeek 通过兼容接口接进 Codex**：没有原生 `web_search`，查资料只能凭记忆或手贴链接；回复偏文档体，能给表格绝不画图；海报、生图、表情包各玩各的；每次新会话都要重新交代规矩。这个包把缺口一次补齐——**全程不绑付费 API**：搜索走免费源，海报靠本地 HTML 排版 + 无头浏览器截图，可视化用 Codex 内置的 `visualize`。
@@ -48,6 +49,7 @@
 | 📊 **讲清楚** | 大段 Markdown 表格 | 对话里**直接展示**数据卡 / 示意图，不用另存文件 |
 | 🖼️ **做海报** | 只能给一段文案 | `poster-design`：HTML 排版 + 本地生图 + 无头浏览器出 PNG，**零绘图 API** |
 | 💬 **聊天** | 干巴巴的 emoji | `chat-stickers`：按情绪配一张本地表情包（**图可换成自己的**） |
+| 🤔 **拿不准时** | 只能把选择全推回给你，或者自己瞎猜 | `choice-popup`：2–3 个选项的桌面毛玻璃小弹窗，推荐项默认、25 秒不点自动走推荐 |
 | 🔄 **新会话** | 重新交代规矩 | `AGENTS.md` 写死默认行为：先结论、少堆原文、能画图就画图 |
 
 > **关于「GPT 味」**：不是某个模型权重，而是 GPT 系 Codex 让人觉得好用的那部分**工作习惯**——纪律、工具路由、审美、表达方式。DeepSeek 负责推理与写作，这个包负责把它的「外显」拉到同一个水准。换成别的模型同样能用。
@@ -195,6 +197,14 @@
 
 上面那条横幅用的是官方 App 图标；这里换一套**拟人化 Q 版**当彩蛋：鲸鱼娘（DeepSeek）与龙娘（GPT）。都是社区作者的同人二创，**仅作非商用展示**，按 **CC BY-NC-SA 4.0**（署名 · 非商用 · 相同方式共享）使用，版权归原作者，不属于 MIT 自研内容——出处与许可见 [`CREDITS.md`](CREDITS.md)。你可以在自己的 `AGENTS.md` / 可视化里把它们当吉祥物或表情包素材，商用请替换成自己的图。
 
+### 6 · 选项弹窗（`choice-popup` · 拿不准就点一下）
+
+<p align="center">
+  <img src="docs/images/showcase-choice-popup.png" width="520" alt="choice-popup 毛玻璃选项弹窗：2–3 个选项，推荐项高亮，倒计时自动继续">
+</p>
+
+不是只有 Plan 模式才有选项卡：任何模式都能弹这个桌面毛玻璃小卡片（Windows）。2–3 个选项、推荐项高亮并标「推荐」，25 秒不点自动按推荐继续，Esc 跳过；结果以 JSON 回传，点完就按你的选择继续。
+
 ---
 
 ## 🚀 快速开始
@@ -216,7 +226,7 @@ cd codex-gpt-flavor
 bash ./install.sh
 ```
 
-脚本只做两件事：① 把 `skills/` 与 `skills/third-party/` 下的 **16 个技能**拷到 `~/.codex/skills/`（Windows 为 `%USERPROFILE%\.codex\skills\`）；② 把 `AGENTS.md` 放到 `~/.codex/AGENTS.md`。
+脚本只做两件事：① 把 `skills/` 与 `skills/third-party/` 下的 **17 个技能**拷到 `~/.codex/skills/`（Windows 为 `%USERPROFILE%\.codex\skills\`）；② 把 `AGENTS.md` 放到 `~/.codex/AGENTS.md`。
 
 **已有 `AGENTS.md` 不会被悄悄覆盖**：内容不同时模板另存为 `AGENTS.gpt-flavor.md`，你手动合并想要的段落；确认替换时加 `-Force`（或 `--force`），脚本先把旧文件备份成 `AGENTS.md.bak-<时间>`。只想装技能用 `-SkipAgents` / `--skip-agents`。
 
@@ -266,9 +276,10 @@ codex-gpt-flavor/
 ├─ docs/
 │  ├─ design-language.md      # 审美与可视化约定：透壁纸玻璃 CSS、版式菜单、图表小抄
 │  ├─ dot-matrix-loader.html  # 仿原版生图进度的点阵加载 fragment（自包含，可直接贴）
+│  ├─ toolbox.md              # 可选创作工具箱：8 个第三方工具的去向 / 安装 / 实测（不随包）
 │  └─ images/                 # 横幅、Logo、官方 App 图标、吉祥物二创、效果图
 │  └─ mascots/             # 鲸鱼娘 / 龙娘 Q 版二创（CC BY-NC-SA 4.0，非商用）
-├─ skills/                    # 自研技能 9 个
+├─ skills/                    # 自研技能 10 个
 │  ├─ modsearch/              #   免费联网搜索 + 读正文（无原生 web_search 时的主力）
 │  ├─ browser-search/         #   本机 Edge 无头开百度（中文生活 / 资讯）
 │  ├─ lit-search/             #   7 源并发学术检索 + DOI 核验
@@ -278,6 +289,7 @@ codex-gpt-flavor/
 │  ├─ paper-writing/          #   论文 / 报告端到端写作与排版
 │  ├─ poster-design/          #   本地零 API 图文海报流水线
 │  ├─ chat-stickers/          #   聊天表情包（4 张示例图，可替换）
+│  ├─ choice-popup/           #   桌面毛玻璃选项弹窗（2–3 项，超时自动推荐，Windows）
 │  └─ third-party/            # 社区精选 7 个（带原作者许可，见 CREDITS.md）
 │     ├─ ui-taste/  apple-design/  frontend-design/
 │     ├─ playwright-cli/  agent-reach/  archify-pr/  find-skills/
@@ -285,7 +297,7 @@ codex-gpt-flavor/
 └─ LICENSE                    # MIT
 ```
 
-**整包约 2.2 MB**（大头是效果图、吉祥物二创与 4 张示例表情包），纯文本技能只占几百 KB。
+**整包约 2.5 MB**（大头是效果图、吉祥物二创与 4 张示例表情包），纯文本技能只占几百 KB。
 
 ---
 
@@ -297,7 +309,7 @@ codex-gpt-flavor/
 
 > 不用背名字：直接说人话，`AGENTS.md` 会按任务把请求路由到对应技能。
 
-### 自研 · 9 个（MIT）
+### 自研 · 10 个（MIT）
 
 | 技能 | 做什么 | 依赖 |
 | --- | --- | --- |
@@ -310,6 +322,7 @@ codex-gpt-flavor/
 | **`paper-writing`** | 论文 / 研究报告 / 文献综述端到端写作与排版：先 `lit-search` 查文献核 DOI，再生成规范 `.docx` 并逐页渲染检查 | `lit-search` + 内置 `documents` 技能 |
 | **`poster-design`** | 本地零 API 的图文海报流水线：字交给 HTML/CSS/SVG，图交给本地生图 / 素材库 / 抠图，无头浏览器截图出 PNG | 无头浏览器；生图可选 |
 | **`chat-stickers`** | 在回复里按情绪配一张本地表情包，让回复更有温度；**示例图可整套换成自己的** | 无 |
+| **`choice-popup`** | 有 2–3 个方向拿不准时弹桌面毛玻璃小卡片让用户点一下：推荐项高亮并标默认、25 秒超时自动按推荐继续、Esc 跳过，结果 JSON 回传。**任何模式都可用**，不限 Plan 模式 | Windows PowerShell 5.1 / 7（WinForms 分层窗口自绘，无额外依赖；其他系统退回 Markdown 选项） |
 
 ### 社区精选 · 7 个（版权归原作者，出处已标注）
 
@@ -327,6 +340,25 @@ codex-gpt-flavor/
 
 ---
 
+## 🧰 创作扩展（按需自装，不随包）
+
+除了「查、写、看」，这套底子还能接上创作类工具：宣传片、手绘故事动画、3D 模型、像素特效、音效、文档转换、性能体检。它们体量从几 MB 到近 1 GB，为了保持本包轻量**不随仓库分发**，只给去向、一行安装和实测数据；`AGENTS.md` 里已留「创作类扩展（自选）」触发索引，装好就生效。
+
+| 工具 | 做什么 | 一行安装 | 许可 · 体量 |
+| --- | --- | --- | --- |
+| [**huashu-motion**](https://github.com/alchaincyf/huashu-motion) | 代码写的动效 / 宣传片：动效标题、数据图表动画、字幕条、竖屏短片 | `npm i -g huashu-motion` → `om doctor` | MIT · 包约 22 MB |
+| [**story-to-handdrawn-video**](https://github.com/gnipbao/story-to-handdrawn-video) | 中文故事 / 几张图 → 手绘彩铅日记、绘本翻页动画（327 个风格资产） | `git clone` 后 `npm install` | MIT · 含依赖约 890 MB |
+| [**geomeshy**](https://github.com/LucasLuchetta/GeoMeshy) | 程序化 3D 建模（美术向）：宝箱、机甲、飞船、角色、场景 → GLB / OBJ / STL + 渲染图 | `cargo install --locked --git https://github.com/LucasLuchetta/GeoMeshy geomeshy-cli --bin geomeshy` | MIT · CLI 约 14 MB，纯 CPU |
+| [**sculta**](https://github.com/wrong-nebula/sculta) | 代码化 CAD / 3D 打印：支架、齿轮、外壳，STL / STEP / 3MF + 三视图 | 见原仓库 Releases | MIT · 约 1.2 MB，毫秒级 |
+| [**pixelfx**](https://github.com/patch-gg/pixelfx) | 244 个纯代码像素特效：火焰、爆炸、闪电、连招 → 帧表 / GIF / MP4 | `npm i github:patch-gg/pixelfx` | MIT · 免 `npm install` |
+| [**earshot**](https://github.com/Leonxlnx/earshot) | 离线音效：922 个配方（界面音、转场、拟音、氛围、游戏音），文字点单出 WAV 等 | `pip install "earshot @ git+https://github.com/Leonxlnx/earshot"` | MIT · 纯 CPU，环境约 350 MB |
+| [**weavon**](https://github.com/weavon/weavon) | 单文件 Pandoc 平替：md / txt / html → docx / PDF / html，免 TeX | `cargo install --locked weavon-cli` 或下 Release exe | MIT / Apache-2.0 · 单 exe 约 11–16 MB |
+| [**fast-anything**](https://github.com/EL4CTEO/fast-anything) | 性能体检 + 有证据的提速：`fast scan` 找瓶颈，`fast optimize` 在副本里试改出 diff | `npm i -g @el4cteo/fast-anything` | Apache-2.0 · 需 Node ≥ 24.14 |
+
+> 逐项说明、实测耗时与体量见 [`docs/toolbox.md`](docs/toolbox.md)。**微调提醒**：`story-to-handdrawn-video` 不负责画图，母图交给 `local-imagegen`；`earshot` 只做音效，不做人声 / 旋律；`weavon` 是转换器，排版审美仍靠你自己。
+
+---
+
 ## 🎛️ 把可视化的倾向调高
 
 这个包最明显的体感来自一条默认规则：**能画图就先画图**。它写在 `AGENTS.md` → `## 交付与可视化` 里，可以按口味拧旋钮：
@@ -337,9 +369,10 @@ codex-gpt-flavor/
 | **默认** | ≥3 个数据点 / ≥2 个选项对比 / ≥3 个步骤 / 有结构 / 报告·调研 → 至少 1 张图；拿不准就画一张轻量的 | 大多数日常与工作场景 |
 | **高表达** | ≥2 个数据点就画；重要交付 2 张（数据图 + 结论图） | 视觉 / 文档 / 演示优先 |
 
-两条关键约定：
+三条关键约定：
 
 - **只在对话里直接展示**：数据卡用 Codex 内置 `visualize` 的 inline fragment（HTML 写到 `~/.codex/visualizations/<日期>/<thread-id>/<title>.html`，回复末尾单行引用）；示意图用 `visual-explainer` 的内联片段。只有明确要「文件 / 发给别人 / 长期成品」时才另存到项目目录并用文件卡片交付。
+- **图文分工 · 不两边铺长文**：细节只放一边——默认**图详文略**（要点交给卡片，正文只留 1–2 句结论，不复述图里的数字 / 条目 / 步骤）；确需正文讲背景或推理时改**文详图略**（图只做一眼结论的轻量卡）。固定结构：一句结论 → 可视化引用 → 至多 2–3 条图里没有的补充。
 - **审美集中管理**：[`docs/design-language.md`](docs/design-language.md) 收录透壁纸玻璃 CSS、版式菜单（Brief Board / Rank Ledger / Compare Matrix / Flow·Timeline / Quick Look）、视觉温度、图表小抄与反例。
 
 > 本机生效的是 `~/.codex/AGENTS.md`，仓库里的 `AGENTS.md` 只是模板：改它之前先想清楚是改「你自己的」，还是改「要发给别人的」。
@@ -352,7 +385,7 @@ codex-gpt-flavor/
 - **不带人格 / 人设**：只包含工作习惯、技能与审美约定，不改写任何人的助手性格——人格很私人，请留给你自己定制。
 - **表情包只是示例**：4 张图仅用于演示目录结构，请换成你有权使用且自己喜欢的图。
 - **吉祥物是社区二创**：`docs/images/mascots/` 的鲸鱼娘 / 龙娘 Q 版按 CC BY-NC-SA 4.0 署名、非商用、同协议展示；不想带或要商用，删掉该目录并换成自己的图即可。
-- **不随包的内容**：自研 App（桌面端 / 客户端项目）不算插件，不发；红队 / 越狱 / 吃灰类技能不发；体积过大的第三方技能不发（清单见 `CREDITS.md`）。
+- **不随包的内容**：自研 App（桌面端 / 客户端项目）不算插件，不发；红队 / 越狱 / 吃灰类技能不发；体积过大的第三方技能不发（清单见 `CREDITS.md`；新装的创作工具只在 `docs/toolbox.md` 列去向与安装，不拷文件）。
 
 ---
 
@@ -367,6 +400,7 @@ codex-gpt-flavor/
 ## 🙏 致谢
 
 - 7 位第三方技能作者与社区：UIZZE、Peilin Wu、Anthropic、tt-a1i、Microsoft Playwright、Panniantong、skills.sh —— 是你们把好东西留在了开源里。
+- 创作扩展的作者们：花叔（huashu-motion）、gnipbao（story-to-handdrawn-video）、LucasLuchetta（GeoMeshy）、wrong-nebula（sculta）、patch-gg（pixelfx）、Leon Lin（earshot）、weavon、EL4CTEO（fast-anything）。
 - 以及所有愿意把自己摸索出来的工作习惯写下来分享的人。
 
 如果这个包帮到了你，欢迎 Star ⭐ / Fork / 提 Issue 补充你常用的技能与准则。有署名或许可遗漏的地方，也请直接告诉我们。
@@ -375,7 +409,7 @@ codex-gpt-flavor/
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-3B82F6.svg)](LICENSE)
 
-本仓库**自研内容**（`AGENTS.md`、`docs/`、`skills/` 下 9 个自研技能、安装脚本）以 **MIT © 2026 elonlam** 开源。
+本仓库**自研内容**（`AGENTS.md`、`docs/`、`skills/` 下 10 个自研技能、安装脚本）以 **MIT © 2026 elonlam** 开源。
 `skills/third-party/` 下的 7 个技能版权归原作者，遵循各自原许可（随目录附带许可文件）。
 `docs/images/mascots/` 下的鲸鱼娘 / 龙娘二创形象按 **CC BY-NC-SA 4.0**（署名 · 非商用 · 相同方式共享）展示，不属于 MIT 内容，出处见 [`CREDITS.md`](CREDITS.md)。
 

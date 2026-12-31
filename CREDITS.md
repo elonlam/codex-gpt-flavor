@@ -16,6 +16,7 @@
 | `paper-writing` | 论文 / 报告端到端写作与排版 |
 | `poster-design` | 本地零 API 图文海报流水线 |
 | `chat-stickers` | 聊天表情包（示例图 4 张） |
+| `choice-popup` | 桌面毛玻璃选项弹窗（Windows，2–3 项，推荐项默认，25 秒超时自动推荐，Esc 跳过） |
 | `docs/dot-matrix-loader.html` | 仿原版生图进度的透明点阵加载 fragment（VizDotMatrix，自包含，可直接贴进可视化） |
 
 ## 二、第三方（随包分发）
@@ -38,6 +39,18 @@
 - `pptx-nova`（演示文稿，22 MB 偏大）
 - `hyperframes` / `hyperframes-cli` / `hyperframes-registry` / `media-use` / `style-sampling` / `reverse-any-video`（视频与动效，HeyGen HyperFrames 系列）
 - `khazix-writer`、`hv-analysis`、`leader`、`neat-freak`、`storage-analyzer` 等
+
+### 2027-01-01 新增的创作类工具（只列清单，不随包 · 详见 [`docs/toolbox.md`](docs/toolbox.md)）
+
+- `huashu-motion` — 花叔（alchaincyf），MIT，<https://github.com/alchaincyf/huashu-motion>，npm 包约 22 MB
+- `story-to-handdrawn-video` — gnipbao，MIT，<https://github.com/gnipbao/story-to-handdrawn-video>，含依赖约 890 MB
+- `GeoMeshy` — LucasLuchetta，MIT，<https://github.com/LucasLuchetta/GeoMeshy>，CLI 约 14 MB
+- `sculta` — wrong-nebula，MIT，<https://github.com/wrong-nebula/sculta>，约 1.2 MB
+- `pixelfx` — patch-gg，MIT，<https://github.com/patch-gg/pixelfx>（部分特效改编自 Hugo Duprez 的 Sprite Fusion VFX 与 rehan-remade 的 Hollow Crown，均 MIT；gallery 字体的许可见其 NOTICE）
+- `earshot` — Leon Lin，MIT，<https://github.com/Leonxlnx/earshot>，环境约 350 MB
+- `weavon` — MIT / Apache-2.0 双许可，<https://github.com/weavon/weavon>，单 exe
+- `fast-anything` — EL4CTEO，Apache-2.0，<https://github.com/EL4CTEO/fast-anything>
+
 
 ## 四、图片 / 字体
 

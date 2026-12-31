@@ -50,6 +50,20 @@
 - 少轮次：互不依赖的调用并发；读 / 改 / 验证压到最少往返；能一段脚本 / 一次 patch 完的不拆多轮。
 - 回复：先结论、不重复图表数据、不照抄原文，明细落文件给路径。
 
+## 选项弹窗（可选技能 `choice-popup` · 需要时让用户点一下）
+- **不限 Plan 模式**：任何模式都能弹——需求取舍、我给建议 / 推荐、方向 / 风格选择，有需要就触发。
+- 触发线（命中任一才弹，别滥用）：① 有 2 条以上合理路线 / 方案 / 风格 / 审美 / 方向上的取舍，猜错会返工；② 下载、安装、删除、覆盖、花钱这类有成本或不可逆的操作，拿不准用户要不要；③ 需求有关键歧义，自己定风险大；④ 正给建议 / 推荐，其中有 2–3 个可选方向（审美、风格、做法偏好等）。
+- 不弹：纯问答 / 闲聊、只有一条明显正解、用户已说清楚、几十秒能自己搞定的执行类小事 → 直接做。
+- **该用 Plan 我自己提**：遇到复杂多步 / 方案未定 / 要先对齐再动手，主动提议「切 Plan 模式」用原生内嵌选择卡确认方案再执行。
+- 用法：Windows 上直接跑 `& "$env:USERPROFILE\.codex\skills\choice-popup\scripts\ask_user_choice.ps1" -SpecFile spec.json -OutFile out.json`；2–3 项、推荐项标 `"default": true`、25 秒超时自动按推荐继续、Esc 跳过。完整 spec 与外观见 `skills/choice-popup/SKILL.md`（非 Windows 退回 Markdown 编号选项）。
+
+## 创作类扩展（可选 · 自装后命中直接用，未装就忽略或向用户推荐）
+- 宣传片 / 发布片 / 动效标题 / 图表动画 / 字幕条 → `huashu-motion`（命令 `om`）
+- 手绘故事 / 绘本翻页动画 → `story-to-handdrawn-video`（先 `local-imagegen` 出母图，再 import → render）
+- 3D 美术道具 / 角色 / 场景（GLB / OBJ / STL）→ `geomeshy`；CAD / 3D 打印 / 参数化零件 → `sculta`
+- 像素特效 / sprite sheet → `pixelfx`；离线音效 → `earshot`；文档转格式（docx / pdf / html）→ `weavon`；性能体检 → `fast-anything`
+- 清单、出处、安装一行命令与实测见 `docs/toolbox.md`；写实插画 / 生图仍走 `poster-design` 配图环节或 `local-imagegen`。
+
 ## 卫生维护
 - 只清缓存 / 临时 / 过期日志 / 过期备份；不动用户文件与成果、24h 内活跃会话、AGENTS.md / personas / skills。
 - 临时浏览器 profile 一律放 `%TEMP%` 或工具目录 `tmp\`，用完即删（见过残留几十 GB 的）。
